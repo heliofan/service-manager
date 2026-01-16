@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ΗΛΙΟΦΑΝ – SERVICE TEAM</title>
+<style>
+/* ========== ΒΕΛΤΙΣΤΑ ΧΡΩΜΑΤΑ ΓΙΑ ΤΕΧΝΙΚΟΥΣ ========== */
+:root {
+  /* ΒΑΣΙΚΑ ΧΡΩΜΑΤΑ - ΕΥΑΝΑΓΝΩΣΤΑ */
+  --bg: #0A0E17;           /* Πολύ σκούρο μπλέ για βάθος */
+  --card: #131B2E;         /* Σκούρο μπλέ για κάρτες */
+  --text: #E8F1F5;         /* Πολύ ανοιχτό μπλε για κείμενο - ΚΑΛΟ ΚΟΝΤΡΑΣΤ */
+  --muted: #94A3B8;        /* Γκρι για δευτερεύον κείμενο */
+  --line: #2A3A57;         /* Γραμμές - ενδιάμεσο μπλέ */
+  
+  /* ACCENT ΧΡΩΜΑΤΑ - ΗΛΙΟΦΑΝ BRAND */
+  --accent: #FF8C00;       /* ΠΟΡΤΟΚΑΛΙ ΗΛΙΟΥ - μόνο για κρίσιμα στοιχεία */
+  --accent-light: #FFA94D;  /* Ανοιχτότερο για hover */
+  
+  /* STATUS ΧΡΩΜΑΤΑ */
+  --ok: #2DD4BF;           /* Πράσινο επιτυχίας */
+  --bad: #FB7185;          /* Κόκκινο προσοχής */
+  --warning: #FBBF24;      /* Κίτρινο προειδοποίησης */
+  
+  /* UTILITY */
+  --gray: #64748B;         /* Γκρι για αδρανή στοιχεία */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ========== LOGIN SCREEN ========== */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, var(--bg) 0%, #1a1f38 100%);
+  text-align: center;
+}
+
+.login-container {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 400px;
+  border: 2px solid var(--line);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.login-header {
+  margin-bottom: 32px;
+}
+
+.login-header h1 {
+  color: var(--accent);
+  font-size: 28px;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+.login-header p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.password-input {
+  width: 100%;
+  padding: 18px;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  transition: all 0.2s;
+}
+
+.password-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255, 140, 0, 0.05);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 18px;
+  background: var(--accent);
+  color: #0A0E17;
+  border: none;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 24px;
+}
+
+.login-btn:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+.safety-message {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 24px;
+  color: var(--warning);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error-message {
+  background: rgba(251, 113, 133, 0.1);
+  border: 1px solid var(--bad);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  color: var(--bad);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.success-message {
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid var(--ok);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  color: var(--ok);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* ========== MAIN APP (HIDDEN INITIALLY) ========== */
+.app-container {
+  display: none;
+  max-width: 100%;
+}
+
+/* ========== MOBILE-FIRST DESIGN ========== */
+.wrap {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: 100px;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+  margin: 0 0 16px 0;
+  font-size: 18px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  display: block;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 16px;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(255, 140, 0, 0.05);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* GRIDS */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+@media (max-width: 640px) {
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .grid4 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .grid2, .grid3 { grid-template-columns: 1fr; }
+}
+
+/* BUTTONS */
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  min-height: 52px;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.btn { background: var(--accent); color: #0A0E17; }
+.btnOk { background: var(--ok); color: #0A0E17; }
+.btnBad { background: var(--bad); color: white; }
+.btnGray { background: var(--gray); color: #0A0E17; }
+
+/* WORK CHARGES */
+.work-charges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.work-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--line);
+  color: var(--text);
+  font-size: 15px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  text-align: center;
+  min-height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.work-btn.active {
+  background: var(--accent);
+  color: #0A0E17;
+  border-color: var(--accent);
+}
+
+.work-btn .price {
+  font-size: 20px;
+  font-weight: 900;
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+.work-btn.active .price {
+  color: #0A0E17;
+}
+
+/* PAYMENT METHODS */
+.payment-methods {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.payment-btn {
+  flex: 1;
+  padding: 14px 12px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 700;
+  text-align: center;
+  min-width: 100px;
+  font-size: 14px;
+}
+
+.payment-btn.active {
+  background: var(--ok);
+  color: #0A0E17;
+  border-color: var(--ok);
+}
+
+/* ITEMS CONTAINER */
+.items-container {
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 20px;
+}
+
+.items-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.items-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.items-container::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+/* ITEM STYLES - ΧΩΡΙΣ CHECKBOX! */
+.item {
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.item-header {
+  margin-bottom: 12px;
+}
+
+.item-name {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.item-price {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.qtyRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.step {
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  font-weight: 900;
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step:active {
+  background: var(--accent);
+  color: #0A0E17;
+}
+
+.money {
+  text-align: right;
+  font-weight: 900;
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--ok);
+}
+
+/* PILLS & TOTALS */
+.pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px;
+  background: rgba(255, 140, 0, 0.1);
+  border-radius: 18px;
+  margin-top: 16px;
+  border: 2px solid var(--accent);
+}
+
+.price-display {
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+/* VAT SWITCH */
+.switch {
+  width: 68px;
+  height: 38px;
+  background: var(--gray);
+  border-radius: 99px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.knob {
+  width: 30px;
+  height: 30px;
+  background: #0A0E17;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transition: left 0.2s;
+}
+
+.switch.on {
+  background: var(--ok);
+}
+
+.switch.on .knob {
+  left: 34px;
+}
+
+/* OUTPUT TEXT */
+.mono {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* WHATSAPP BUTTONS */
+.whatsapp-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.whatsapp-btn {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* PHOTOS */
+.photos-container {
+  margin-top: 20px;
+}
+
+.photo-upload {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.photo-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.photo-thumbnail {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  background: var(--card);
+}
+
+.photo-thumbnail img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.delete-photo {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--bad);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-counter {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* BULK MATERIALS */
+.bulk-container {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 20px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.bulk-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 480px) {
+  .bulk-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.bulk-amount-input {
+  width: 100% !important;
+  text-align: center;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--card);
+  border-top: 2px solid var(--line);
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  z-index: 1000;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.amount-updating {
+  animation: pulse 0.3s ease-in-out;
+}
+
+/* READONLY INPUTS */
+.readonly {
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--muted) !important;
+  cursor: not-allowed;
+}
+
+/* LOADING */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top: 3px solid var(--accent);
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+<!-- ========== LOGIN SCREEN ========== -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-container fade-in">
+    <div class="login-header">
+      <h1>ΗΛΙΟΦΑΝ SERVICE TEAM</h1>
+      <p>Καλώς ορίσατε στην εφαρμογή<br>Heliofan Service Team.</p>
+      <p style="margin-top: 12px; color: var(--accent); font-size: 14px;">
+        Παρακαλώ πληκτρολογήστε τον κωδικό σας<br>για είσοδο στο σύστημα.
+      </p>
+    </div>
+    
+    <div id="errorMessage" class="error-message" style="display: none;">
+      ❌ Ο κωδικός είναι λάθος.<br>Παρακαλώ δοκιμάστε ξανά.
+    </div>
+    
+    <div id="successMessage" class="success-message" style="display: none;">
+      ✅ Επιτυχής Είσοδος!<br>🎉 Καλώς ήρθες στην καλύτερη ομάδα!
+    </div>
+    
+    <input 
+      type="password" 
+      id="passwordInput" 
+      class="password-input" 
+      placeholder="Κωδικός Πρόσβασης"
+      autocomplete="off"
+    >
+    
+    <button id="loginBtn" class="login-btn">
+      🔐 ΕΙΣΟΔΟΣ ΣΤΟ ΣΥΣΤΗΜΑ
+    </button>
+    
+    <div class="safety-message">
+      ⚠️ Φροντίστε να τηρείτε πάντα<br>τους κανόνες ασφαλείας.
+    </div>
+  </div>
+  
+  <div class="footer" style="margin-top: 40px;">
+    HELIOFAN AGELOPOULOS GROUP © 2026
+  </div>
+</div>
+
+<!-- ========== MAIN APPLICATION (HIDDEN) ========== -->
+<div id="appContainer" class="app-container">
+<div class="wrap">
+
+<!-- ΚΑΡΤΑ 1: ΣΤΟΙΧΕΙΑ -->
+<div class="card fade-in">
+<h2>👤 Στοιχεία</h2>
+<div class="grid3">
+  <div><div class="small">Πελάτης</div><input id="cust" placeholder="Ονοματεπώνυμο"></div>
+  <div><div class="small">📞 Τηλέφωνο</div><input id="phone" placeholder="69xxxxxxx" type="tel"></div>
+  <div><div class="small">🔢 Σειριακός</div><input id="serial" placeholder="Συσκευής"></div>
+</div>
+<div style="height:8px"></div>
+<div class="grid3">
+  <div><div class="small">🏠 Διεύθυνση</div><input id="addr" placeholder="Οδός, Πόλη"></div>
+  <div><div class="small">🔧 Τεχνικός</div><input id="tech" placeholder="Όνομα τεχνικού"></div>
+  <div><div class="small">📅 Ημερομηνία</div><input id="date" readonly></div>
+</div>
+</div>
+
+<!-- ΚΑΡΤΑ 2: ΧΡΕΩΣΗ ΕΡΓΑΣΙΑΣ -->
+<div class="card fade-in">
+<h2>🛠️ Χρέωση Εργασίας</h2>
+<div class="work-charges">
+  <div class="work-btn" onclick="setWorkCharge('ΕΓΚΑΤΑΣΤΑΣΗ', 100)">
+    <div>ΕΓΚΑΤΑΣΤΑΣΗ</div>
+    <div class="price">100€</div>
+  </div>
+  <div class="work-btn" onclick="setWorkCharge('ΑΝΤΙΚΑΤΑΣΤΑΣΗ', 100)">
+    <div>ΑΝΤΙΚΑΤΑΣΤΑΣΗ</div>
+    <div class="price">100€</div>
+  </div>
+  <div class="work-btn" onclick="setWorkCharge('ΣΥΝΤΗΡΗΣΗ', 80)">
+    <div>ΣΥΝΤΗΡΗΣΗ</div>
+    <div class="price">80€</div>
+  </div>
+  <div class="work-btn" onclick="setWorkCharge('ΒΛΑΒΗ', 20)">
+    <div>ΒΛΑΒΗ</div>
+    <div class="price">20€</div>
+  </div>
+</div>
+<div class="grid2">
+  <div>
+    <div class="small">Επιλεγμένη Εργασία</div>
+    <input id="selectedWork" type="text" readonly class="readonly" value="---">
+  </div>
+  <div>
+    <div class="small">Ποσό Εργασίας (€)</div>
+    <input id="workAmount" type="number" step="1" value="0" placeholder="0">
+  </div>
+</div>
+</div>
+
+<!-- ΚΑΡΤΑ 3: ΧΡΕΩΣΗ -->
+<div class="card fade-in">
+<h2>💰 Χρέωση</h2>
+<div class="grid3">
+  <div>
+    <div class="small">Παλιά Οφειλή</div>
+    <input id="previousDebt" type="number" step="1" value="0" placeholder="0 €">
+  </div>
+  <div>
+    <div class="small">Έκπτωση (%)</div>
+    <input id="discountPct" type="number" step="1" min="0" max="100" value="0">
+  </div>
+  <div>
+    <div class="small">Συνολική Οφειλή</div>
+    <input id="totalDebt" type="text" readonly class="readonly" value="0 €">
+  </div>
+</div>
+</div>
+
+<!-- ΚΑΡΤΑ 4: ΠΛΗΡΩΜΗ -->
+<div class="card fade-in">
+<h2>💳 Πληρωμή</h2>
+<div class="grid3">
+  <div>
+    <div class="small">Ποσό Πληρωμής</div>
+    <input id="amountPaid" type="number" step="1" value="0" placeholder="0 €">
+  </div>
+  <div>
+    <div class="small">Υπόλοιπο</div>
+    <input id="remainingBalance" type="text" readonly class="readonly" value="0 €">
+  </div>
+  <div>
+    <div class="small">Τρόπος Πληρωμής</div>
+    <div class="payment-methods">
+      <button class="payment-btn active" onclick="setPaymentMethod('Μετρητά')">💵 Μετρητά</button>
+      <button class="payment-btn" onclick="setPaymentMethod('Κάρτα')">💳 Κάρτα</button>
+      <button class="payment-btn" onclick="setPaymentMethod('Κατάθεση')">🏦 Κατάθεση</button>
+      <button class="payment-btn" onclick="setPaymentMethod('Μικτός')">🔀 Μικτός</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ΚΑΡΤΑ 5: ΣΗΜΕΙΩΣΕΙΣ -->
+<div class="card fade-in">
+<h2>📝 Σημειώσεις</h2>
+<textarea id="notes" placeholder="Γενικές σημειώσεις, περιγραφή διαφοράς, κλπ..."></textarea>
+</div>
+
+<!-- ΚΑΡΤΑ 6: ΧΥΜΑ ΥΛΙΚΑ -->
+<div class="card fade-in">
+<h2>📦 Χύμα Υλικά / Άλλα</h2>
+<div class="bulk-container">
+  <div class="bulk-header">
+    <div style="flex:1">
+      <div class="small">Περιγραφή</div>
+      <input id="bulkDescription" placeholder="π.χ. Διάφορα ανταλλακτικά, εργασίες σιδήρου, κλπ.">
+    </div>
+    <div style="width:150px">
+      <div class="small">Ποσό (€)</div>
+      <input id="bulkAmount" type="number" step="1" value="0" class="bulk-amount-input">
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ΚΑΡΤΑ 7: ΥΛΙΚΑ ΚΑΤΑΛΟΓΟΣ -->
+<div class="card fade-in">
+<h2>📋 Υλικά Κατάλογος</h2>
+<div class="items-container" id="items"></div>
+</div>
+
+<!-- ΚΑΡΤΑ 8: ΠΑΡΑΤΗΡΗΣΕΙΣ -->
+<div class="card fade-in">
+<h2>🔧 Παρατηρήσεις</h2>
+<textarea id="comments" placeholder="Παρατηρήσεις τεχνικού..."></textarea>
+</div>
+
+<!-- ΚΑΡΤΑ 9: ΦΩΤΟΓΡΑΦΙΕΣ -->
+<div class="card fade-in">
+<h2>📸 Φωτογραφίες (μέχρι 3)</h2>
+<div class="photos-container">
+  <div class="photo-upload">
+    <input type="file" id="photoInput" accept="image/*" capture="environment" class="hidden">
+    <button class="btn" onclick="document.getElementById('photoInput').click()">
+      📷 Προσθήκη Φωτογραφίας
+    </button>
+    <div class="photo-counter" id="photoCounter">0/3 φωτογραφίες</div>
+  </div>
+  <div class="photo-preview" id="photoPreview"></div>
+</div>
+</div>
+
+<!-- ΚΑΡΤΑ 10: ΣΥΝΟΛΑ -->
+<div class="card fade-in">
+<h2>🧮 Σύνολα</h2>
+<div class="pill"><b>Κατάλογος υλικών</b><span id="net">0 €</span></div>
+<div class="pill"><b>Χύμα υλικά</b><span id="bulkTotal">0 €</span></div>
+<div class="pill"><b>Εργασία</b><span id="workTotal">0 €</span></div>
+<div class="pill"><b>Σύνολο πριν έκπτωση</b><span id="beforeDiscount">0 €</span></div>
+<div class="pill"><b>Έκπτωση</b><span id="discountAmount">0 €</span></div>
+<div class="pill"><b>Μετά έκπτωση</b><span id="afterDiscount">0 €</span></div>
+<div class="pill"><b>ΦΠΑ 24%</b><div class="switch" id="vatSw"><div class="knob"></div></div></div>
+<div class="pill"><b>ΦΠΑ ποσό</b><span id="vatAmount">0 €</span></div>
+<div class="total-row">
+  <div><b>Σύνολο σήμερα</b><br><span class="small">(Με ΦΠΑ)</span></div>
+  <div class="price-display" id="totalToday">0 €</div>
+</div>
+</div>
+
+<!-- ΚΑΡΤΑ 11: ΑΠΟΣΤΟΛΗ -->
+<div class="card fade-in">
+<h2>📤 Αποστολή</h2>
+<div id="timestamp" class="timestamp"></div>
+<div style="height:12px"></div>
+<div class="mono" id="output"></div>
+<div style="height:12px"></div>
+<div class="whatsapp-buttons">
+  <button class="btnOk whatsapp-btn" onclick="sendWhatsApp('+306948888262')">🏢 ΝΙΚΑΙΑ</button>
+  <button class="btnOk whatsapp-btn" onclick="sendWhatsApp('+306948888263')">🔧 SERVICE</button>
+  <button class="btnOk whatsapp-btn" onclick="sendWhatsApp('+306948888261')">🏭 FACTORY</button>
+</div>
+<button class="btnGray" onclick="copyText()" style="margin-top:12px;width:100%">
+  📋 Αντιγραφή Κειμένου
+</button>
+<button class="btn" onclick="sendEmail()" style="margin-top:12px;width:100%">
+  📧 Στείλε Email
+</button>
+</div>
+
+<!-- FOOTER -->
+<div class="footer fade-in">
+  HELIOFAN AGELOPOULOS GROUP © 2026
+</div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom-nav">
+  <button class="btnBad" onclick="resetForm()">🗑️ Καθαρισμός</button>
+  <button class="btn" onclick="saveForm()">💾 Αποθήκευση</button>
+</div>
+</div>
+
+<script>
+// ========== ΚΑΤΑΛΟΓΟΣ ΥΛΙΚΩΝ ==========
+const baseItems = [
+  {n:"Σωλήνα", u:"μ", p:3},
+  {n:"Μόνωση", u:"μ", p:2},
+  {n:"Καλώδιο", u:"μ", p:3},
+  {n:"Σπιράλ", u:"τεμ", p:1},
+  {n:"Mini Διακόπτης", u:"τεμ", p:5},
+  {n:"Ρακόρ", u:"τεμ", p:2.5},
+  {n:"Εξαεριστικά", u:"τεμ", p:15},
+  {n:"Τρίοδη βάνα", u:"τεμ", p:40},
+  {n:"Βαλβίδα ηλιακού", u:"τεμ", p:5},
+  {n:"Βαλβίδα κρύου", u:"τεμ", p:5},
+  {n:"Δοχείο διαστολής", u:"τεμ", p:30},
+  {n:"Συστολές 3/4\" → 1/2\"", u:"τεμ", p:0},
+  {n:"Μαστός 1/2\"", u:"τεμ", p:0},
+  {n:"Ταφ 1/2\"", u:"τεμ", p:0},
+  {n:"Γωνία 1/2\"", u:"τεμ", p:0},
+  {n:"Βρύση 1/2\"", u:"τεμ", p:0},
+  {n:"Ανεπιστρεφή βαλβίδα 1/2\"", u:"τεμ", p:0},
+  {n:"Τάπες 1/2\"", u:"τεμ", p:0},
+  {n:"Μεικτική βαλβίδα", u:"τεμ", p:0},
+  {n:"Μειωτής πίεσης", u:"τεμ", p:0},
+  {n:"Αυτόματος πλήρωσης", u:"τεμ", p:0},
+  {n:"Ταφ 22×22×22", u:"τεμ", p:0},
+  {n:"Γωνία 22×22", u:"τεμ", p:0},
+  {n:"Γωνία 3/4\" × 22", u:"τεμ", p:0},
+  {n:"Τάπες 22", u:"τεμ", p:0},
+  {n:"Αντίσταση", u:"τεμ", p:0},
+  {n:"Ανόδιο", u:"τεμ", p:0},
+  {n:"Θερμοστάτης", u:"τεμ", p:0},
+  {n:"🔗 Εύκαμπτες συνδέσεις", u:"τεμ", p:0},
+  {n:"Σπιράλ θερμοσίφωνα 50 cm", u:"τεμ", p:0},
+  {n:"Σπιράλ θερμοσίφωνα 60 cm", u:"τεμ", p:0},
+  {n:"Σπιράλ θερμοσίφωνα 1 m", u:"τεμ", p:0},
+  {n:"Στηρίγματα ΓΥ", u:"τεμ", p:0},
+  {n:"Υγρά (αντιψυκτικό)", u:"lt", p:0}
+];
+
+// ========== ΚΩΔΙΚΟΙ ΠΡΟΣΒΑΣΗΣ ==========
+const VALID_PASSWORDS = ['2026', '8888', '1973', 'SERVICE', 'HELIOFAN', 'ADMIN'];
+
+// ========== GLOBAL VARIABLES ==========
+let vat = false;
+let photos = [];
+let lastSave = null;
+let paymentMethod = "Μετρητά";
+let selectedWorkType = "";
+let selectedWorkAmount = 0;
+let isLoggedIn = false;
+
+// ========== ΒΟΗΘΗΤΙΚΕΣ ΣΥΝΑΡΤΗΣΕΙΣ ==========
+function euro(n) {
+  return (n || 0).toFixed(2).replace('.', ',') + ' €';
+}
+
+function animateUpdate(element) {
+  if (!element) return;
+  element.classList.add('amount-updating');
+  setTimeout(() => {
+    element.classList.remove('amount-updating');
+  }, 300);
+}
+
+function showMessage(elementId, message, isError = false) {
+  const element = document.getElementById(elementId);
+  if (element) {
+    element.textContent = message;
+    element.style.display = 'block';
+    element.className = isError ? 'error-message' : 'success-message';
+    
+    if (!isError) {
+      setTimeout(() => {
+        element.style.display = 'none';
+      }, 3000);
+    }
+  }
+}
+
+// ========== LOGIN SYSTEM ==========
+function initLogin() {
+  const passwordInput = document.getElementById('passwordInput');
+  const loginBtn = document.getElementById('loginBtn');
+  const errorMsg = document.getElementById('errorMessage');
+  const successMsg = document.getElementById('successMessage');
+  
+  // Focus on password input
+  setTimeout(() => {
+    passwordInput.focus();
+  }, 100);
+  
+  // Login on button click
+  loginBtn.addEventListener('click', performLogin);
+  
+  // Login on Enter key
+  passwordInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      performLogin();
+    }
+  });
+  
+  // Auto-hide messages
+  [errorMsg, successMsg].forEach(msg => {
+    if (msg) msg.style.display = 'none';
+  });
+}
+
+function performLogin() {
+  const passwordInput = document.getElementById('passwordInput');
+  const password = passwordInput.value.trim().toUpperCase();
+  const errorMsg = document.getElementById('errorMessage');
+  const successMsg = document.getElementById('successMessage');
+  
+  // Hide previous messages
+  errorMsg.style.display = 'none';
+  successMsg.style.display = 'none';
+  
+  // Check password
+  if (VALID_PASSWORDS.includes(password)) {
+    // Show success message
+    successMsg.innerHTML = '✅ Επιτυχής Είσοδος!<br>🎉 Καλώς ήρθες στην καλύτερη ομάδα!';
+    successMsg.style.display = 'block';
+    
+    // Clear password field
+    passwordInput.value = '';
+    
+    // Login after delay
+    setTimeout(() => {
+      isLoggedIn = true;
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('appContainer').style.display = 'block';
+      initApp();
+    }, 1500);
+    
+  } else {
+    // Show error message
+    errorMsg.style.display = 'block';
+    passwordInput.value = '';
+    passwordInput.focus();
+  }
+}
+
+// ========== APP INITIALIZATION ==========
+function initApp() {
+  initDateTime();
+  renderItems();
+  initPhotoUpload();
+  addEventListeners();
+  loadForm();
+  calc();
+  
+  // Auto-save reminder
+  setTimeout(() => {
+    saveForm(true);
+    console.log('✅ Αυτόματη αποθήκευση ενεργοποιημένη');
+  }, 1000);
+}
+
+function initDateTime() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('el-GR');
+  const timeStr = now.getHours().toString().padStart(2,'0') + ':' + 
+                  now.getMinutes().toString().padStart(2,'0');
+  document.getElementById('date').value = dateStr;
+  document.getElementById('timestamp').textContent = `Δημιουργήθηκε: ${dateStr} ${timeStr}`;
+}
+
+// ========== WORK CHARGES ==========
+function setWorkCharge(type, amount) {
+  selectedWorkType = type;
+  selectedWorkAmount = amount;
+  
+  document.getElementById('selectedWork').value = type;
+  document.getElementById('workAmount').value = amount;
+  
+  // Highlight selected button
+  document.querySelectorAll('.work-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.textContent.includes(type)) {
+      btn.classList.add('active');
+    }
+  });
+  
+  calc();
+}
+
+// ========== PAYMENT METHOD ==========
+function setPaymentMethod(method) {
+  paymentMethod = method;
+  document.querySelectorAll('.payment-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.textContent.includes(method)) {
+      btn.classList.add('active');
+    }
+  });
+  calc();
+}
+
+// ========== RENDER ITEMS (ΧΩΡΙΣ CHECKBOXES) ==========
+function renderItems() {
+  const itemsDiv = document.getElementById('items');
+  itemsDiv.innerHTML = '';
+  
+  baseItems.forEach((it, i) => {
+    const itemDiv = document.createElement('div');
+    itemDiv.className = 'item fade-in';
+    
+    itemDiv.innerHTML = `
+      <div class="item-header">
+        <div style="flex:1">
+          <div class="item-name">${it.n}</div>
+          <div class="item-price">
+            <input type="number" step="1" id="price${i}" value="${it.p || 0}" 
+                   style="width: 80px; text-align: center; padding: 6px; margin-right: 8px;" 
+                   placeholder="€"> / ${it.u}
+          </div>
+        </div>
+      </div>
+      <div class="qtyRow">
+        <button class="step" onclick="step('q${i}', -1)">−</button>
+        <input id="q${i}" type="number" step="1" min="0" value="0" 
+               style="text-align: center;" placeholder="Ποσότητα">
+        <button class="step" onclick="step('q${i}', 1)">+</button>
+      </div>
+      <div class="money" id="s${i}">0,00 €</div>
+    `;
+    itemsDiv.appendChild(itemDiv);
+  });
+}
+
+// ========== QUANTITY STEPS ==========
+function step(id, d) {
+  const e = document.getElementById(id);
+  const current = parseInt(e.value) || 0;
+  const newVal = Math.max(0, current + d);
+  e.value = newVal;
+  calc();
+}
+
+// ========== VAT TOGGLE ==========
+function toggleVat() {
+  vat = !vat;
+  const vatSw = document.getElementById('vatSw');
+  vatSw.classList.toggle('on', vat);
+  calc();
+}
+
+// ========== PHOTOS ==========
+function initPhotoUpload() {
+  const photoInput = document.getElementById('photoInput');
+  
+  photoInput.addEventListener('change', function(e) {
+    const files = Array.from(e.target.files);
+    
+    files.forEach(file => {
+      if (photos.length >= 3) {
+        alert('✅ Μέγιστο όριο 3 φωτογραφίες!');
+        return;
+      }
+      
+      if (!file.type.startsWith('image/')) {
+        alert('❌ Μόνο αρχεία εικόνας επιτρέπονται!');
+        return;
+      }
+      
+      if (file.size > 5 * 1024 * 1024) {
+        alert('❌ Μέγιστο μέγεθος αρχείου: 5MB');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        photos.push({
+          id: Date.now() + Math.random(),
+          data: e.target.result,
+          name: file.name
+        });
+        updatePhotoPreview();
+        calc();
+      };
+      reader.readAsDataURL(file);
+    });
+    
+    photoInput.value = '';
+  });
+}
+
+function updatePhotoPreview() {
+  const preview = document.getElementById('photoPreview');
+  const counter = document.getElementById('photoCounter');
+  
+  preview.innerHTML = '';
+  photos.forEach((photo, index) => {
+    const thumb = document.createElement('div');
+    thumb.className = 'photo-thumbnail fade-in';
+    thumb.innerHTML = `
+      <img src="${photo.data}" alt="Φωτογραφία ${index + 1}" loading="lazy">
+      <button class="delete-photo" onclick="deletePhoto(${index})">×</button>
+    `;
+    preview.appendChild(thumb);
+  });
+  
+  counter.textContent = `${photos.length}/3 φωτογραφίες`;
+}
+
+function deletePhoto(index) {
+  photos.splice(index, 1);
+  updatePhotoPreview();
+  calc();
+}
+
+// ========== CALCULATIONS ==========
+function calc() {
+  // 1. Υπολογισμός υλικών από κατάλογο
+  let netCatalog = 0;
+  let catalogLines = [];
+  
+  baseItems.forEach((it, i) => {
+    const q = parseInt(document.getElementById(`q${i}`)?.value) || 0;
+    const priceInput = document.getElementById(`price${i}`);
+    const price = priceInput ? parseInt(priceInput.value) || 0 : it.p;
+    const subtotal = q * price;
+    
+    const subtotalElement = document.getElementById(`s${i}`);
+    if (subtotalElement) {
+      subtotalElement.textContent = euro(subtotal);
+      if (q > 0) animateUpdate(subtotalElement);
+    }
+    
+    if (q > 0) {
+      catalogLines.push(`${it.n}: ${q}${it.u} × ${euro(price)} = ${euro(subtotal)}`);
+      netCatalog += subtotal;
+    }
+  });
+  
+  // 2. Χύμα υλικά
+  const bulkAmount = parseInt(document.getElementById('bulkAmount').value) || 0;
+  const bulkDescription = document.getElementById('bulkDescription').value.trim();
+  
+  // 3. Εργασία
+  const workAmountInput = parseInt(document.getElementById('workAmount').value) || 0;
+  const workAmount = workAmountInput > 0 ? workAmountInput : selectedWorkAmount;
+  
+  // 4. Σύνολο πριν έκπτωση
+  const beforeDiscount = netCatalog + bulkAmount + workAmount;
+  
+  // 5. Έκπτωση
+  const discountPct = parseInt(document.getElementById('discountPct').value) || 0;
+  const discountAmount = beforeDiscount * (discountPct / 100);
+  const afterDiscount = beforeDiscount - discountAmount;
+  
+  // 6. ΦΠΑ
+  const vatAmount = vat ? afterDiscount * 0.24 : 0;
+  const totalToday = afterDiscount + vatAmount;
+  
+  // 7. Παλιά οφειλή
+  const previousDebt = parseInt(document.getElementById('previousDebt').value) || 0;
+  
+  // 8. Συνολική οφειλή
+  const totalDebt = previousDebt + totalToday;
+  
+  // 9. Εισπράχθηκε
+  const amountPaid = parseInt(document.getElementById('amountPaid').value) || 0;
+  
+  // 10. Υπόλοιπο
+  const remainingBalance = totalDebt - amountPaid;
+  
+  // 11. Ενημέρωση UI
+  const updateField = (id, value, isInput = false) => {
+    const element = document.getElementById(id);
+    if (element) {
+      if (isInput) {
+        element.value = value;
+      } else {
+        element.textContent = value;
+      }
+      animateUpdate(element);
+    }
+  };
+  
+  updateField('net', euro(netCatalog));
+  updateField('bulkTotal', euro(bulkAmount));
+  updateField('workTotal', euro(workAmount));
+  updateField('beforeDiscount', euro(beforeDiscount));
+  updateField('discountAmount', `-${euro(discountAmount)} (${discountPct}%)`);
+  updateField('afterDiscount', euro(afterDiscount));
+  updateField('vatAmount', euro(vatAmount));
+  updateField('totalToday', euro(totalToday));
+  updateField('totalDebt', euro(totalDebt), true);
+  updateField('remainingBalance', euro(remainingBalance), true);
+  
+  // 12. Δημιουργία κειμένου
+  generateOutput(catalogLines, bulkDescription, bulkAmount, workAmount, selectedWorkType, 
+                netCatalog, beforeDiscount, discountPct, discountAmount, afterDiscount, 
+                vatAmount, totalToday, previousDebt, totalDebt, amountPaid, remainingBalance);
+  
+  // 13. Αυτόματη αποθήκευση
+  saveForm(true);
+}
+
+// ========== OUTPUT GENERATION ==========
+function generateOutput(catalogLines, bulkDescription, bulkAmount, workAmount, workType, 
+                       netCatalog, beforeDiscount, discountPct, discountAmount, afterDiscount, 
+                       vatAmount, totalToday, previousDebt, totalDebt, amountPaid, remainingBalance) {
+  const customer = document.getElementById('cust').value || '(---)';
+  const phone = document.getElementById('phone').value || '(---)';
+  const address = document.getElementById('addr').value || '(---)';
+  const serial = document.getElementById('serial').value || '(---)';
+  const technician = document.getElementById('tech').value || '(---)';
+  const date = document.getElementById('date').value;
+  const notes = document.getElementById('notes').value;
+  const comments = document.getElementById('comments').value;
+  
+  const output = [
+    `ΗΛΙΟΦΑΝ - SERVICE TEAM 📱`,
+    `══════════════════════════════`,
+    `📅 Ημερομηνία: ${date}`,
+    `👤 Πελάτης: ${customer}`,
+    `📞 Τηλ: ${phone}`,
+    `🏠 Διεύθυνση: ${address}`,
+    `🔢 Σειριακός: ${serial}`,
+    `🔧 Τεχνικός: ${technician}`,
+    ``,
+    `📋 **ΥΛΙΚΑ ΚΑΤΑΛΟΓΟΥ**`,
+    `══════════════════════════════`,
+    ...(catalogLines.length > 0 ? catalogLines : ['▸ Δεν επιλέχθηκαν υλικά από κατάλογο']),
+    ``,
+    bulkAmount > 0 ? `📦 **ΧΥΜΑ ΥΛΙΚΑ**\n══════════════════════════════\n▸ ${bulkDescription || '(Χωρίς περιγραφή)'}: ${euro(bulkAmount)}\n` : '',
+    workAmount > 0 ? `🛠️ **ΕΡΓΑΣΙΑ**\n══════════════════════════════\n▸ ${workType || 'Εργασία'}: ${euro(workAmount)}\n` : '',
+    `🧮 **ΣΥΝΟΛΑ ΣΗΜΕΡΑ**`,
+    `══════════════════════════════`,
+    `▸ Κατάλογος υλικών: ${euro(netCatalog)}`,
+    bulkAmount > 0 ? `▸ Χύμα υλικά: ${euro(bulkAmount)}` : '',
+    workAmount > 0 ? `▸ Εργασία: ${euro(workAmount)}` : '',
+    `▸ Σύνολο πριν έκπτωση: ${euro(beforeDiscount)}`,
+    discountPct > 0 ? `▸ Έκπτωση ${discountPct}%: -${euro(discountAmount)}` : '',
+    `▸ Μετά έκπτωση: ${euro(afterDiscount)}`,
+    `▸ ΦΠΑ 24%: ${euro(vatAmount)} ${vat ? '✅' : '❌'}`,
+    `▸ Σύνολο σήμερα: ${euro(totalToday)}`,
+    ``,
+    `💰 **ΟΦΕΙΛΕΣ & ΠΛΗΡΩΜΕΣ**`,
+    `══════════════════════════════`,
+    `▸ Παλιά οφειλή: ${euro(previousDebt)}`,
+    `▸ Υλικά & εργασία σήμερα: ${euro(totalToday)}`,
+    `▸ ΣΥΝΟΛΟ ΟΦΕΙΛΗΣ: ${euro(totalDebt)}`,
+    `▸ Εισπράχθηκε σήμερα: ${euro(amountPaid)}`,
+    `▸ Τρόπος πληρωμής: ${paymentMethod}`,
+    `▸ ΥΠΟΛΟΙΠΟ: ${euro(remainingBalance)}`,
+    ``,
+    `📝 **ΣΗΜΕΙΩΣΕΙΣ**`,
+    `══════════════════════════════`,
+    notes || '▸ (Καμία σημείωση)',
+    ``,
+    `🔧 **ΠΑΡΑΤΗΡΗΣΕΙΣ ΤΕΧΝΙΚΟΥ**`,
+    `══════════════════════════════`,
+    comments || '▸ (Καμία παρατήρηση)',
+    ``,
+    `📸 **ΦΩΤΟΓΡΑΦΙΕΣ**`,
+    `══════════════════════════════`,
+    photos.length > 0 ? `▸ ${photos.length} φωτογραφία/-ίες προσαρτήθηκαν` : '▸ Δεν υπάρχουν φωτογραφίες',
+    ``,
+    `⏰ **ΣΥΣΤΗΜΑΤΙΚΑ**`,
+    `══════════════════════════════`,
+    document.getElementById('timestamp').textContent,
+    `▸ Αποθηκεύτηκε: ${lastSave || '---'}`
+  ].filter(line => line !== '').join('\n');
+  
+  document.getElementById('output').textContent = output;
+}
+
+// ========== WHATSAPP ==========
+function sendWhatsApp(phoneNumber) {
+  let text = document.getElementById('output').textContent;
+  
+  if (photos.length > 0) {
+    text += `\n\n📸 **ΥΠΑΡΧΟΥΝ ${photos.length} ΦΩΤΟΓΡΑΦΙΕΣ**\n(Δείτε το σύστημα για προβολή)`;
+  }
+  
+  const encodedText = encodeURIComponent(text);
+  const url = `https://wa.me/${phoneNumber}?text=${encodedText}`;
+  
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+// ========== EMAIL ==========
+function sendEmail() {
+  const customer = document.getElementById('cust').value || '(Χωρίς όνομα)';
+  const date = document.getElementById('date').value || new Date().toLocaleDateString('el-GR');
+  const text = document.getElementById('output').textContent;
+  
+  const subject = `ΗΛΙΟΦΑΝ Service Team - ${customer} - ${date}`;
+  const body = text + `\n\n---\nΑυτόματη αποστολή από την εφαρμογή Service Team`;
+  
+  const mailtoLink = `mailto:heliofanfactory@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  
+  window.location.href = mailtoLink;
+}
+
+// ========== COPY TEXT ==========
+function copyText() {
+  const text = document.getElementById('output').textContent;
+  const btn = event.target;
+  const originalText = btn.innerHTML;
+  
+  btn.innerHTML = '⏳ Αντιγραφή...';
+  btn.disabled = true;
+  
+  navigator.clipboard.writeText(text).then(() => {
+    btn.innerHTML = '✅ Αντιγράφηκε!';
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 1500);
+  }).catch(err => {
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textArea);
+    
+    btn.innerHTML = '✅ Αντιγράφηκε!';
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 1500);
+  });
+}
+
+// ========== SAVE FORM ==========
+function saveForm(silent = false) {
+  if (!isLoggedIn) return;
+  
+  const state = {
+    cust: document.getElementById('cust').value,
+    phone: document.getElementById('phone').value,
+    serial: document.getElementById('serial').value,
+    addr: document.getElementById('addr').value,
+    tech: document.getElementById('tech').value,
+    previousDebt: document.getElementById('previousDebt').value,
+    discountPct: document.getElementById('discountPct').value,
+    amountPaid: document.getElementById('amountPaid').value,
+    bulkDescription: document.getElementById('bulkDescription').value,
+    bulkAmount: document.getElementById('bulkAmount').value,
+    workType: selectedWorkType,
+    workAmount: document.getElementById('workAmount').value,
+    notes: document.getElementById('notes').value,
+    comments: document.getElementById('comments').value,
+    vat: vat,
+    paymentMethod: paymentMethod,
+    photos: photos,
+    baseItems: baseItems.map((it, i) => ({
+      qty: document.getElementById(`q${i}`)?.value || '0',
+      customPrice: document.getElementById(`price${i}`) ? document.getElementById(`price${i}`).value : null
+    })),
+    timestamp: new Date().toISOString()
+  };
+  
+  localStorage.setItem('heliofan_service_team_current', JSON.stringify(state));
+  
+  if (!silent) {
+    const now = new Date();
+    lastSave = now.getHours().toString().padStart(2,'0') + ':' + 
+               now.getMinutes().toString().padStart(2,'0');
+    
+    const saveBtn = document.querySelector('.bottom-nav .btn');
+    const originalText = saveBtn.innerHTML;
+    saveBtn.innerHTML = '✅ Αποθηκεύτηκε!';
+    setTimeout(() => {
+      saveBtn.innerHTML = originalText;
+    }, 1500);
+  }
+}
+
+// ========== LOAD FORM ==========
+function loadForm() {
+  const saved = localStorage.getItem('heliofan_service_team_current');
+  if (!saved) return;
+  
+  try {
+    const state = JSON.parse(saved);
+    
+    // Βασικά πεδία
+    document.getElementById('cust').value = state.cust || '';
+    document.getElementById('phone').value = state.phone || '';
+    document.getElementById('serial').value = state.serial || '';
+    document.getElementById('addr').value = state.addr || '';
+    document.getElementById('tech').value = state.tech || '';
+    document.getElementById('previousDebt').value = state.previousDebt || '0';
+    document.getElementById('discountPct').value = state.discountPct || '0';
+    document.getElementById('amountPaid').value = state.amountPaid || '0';
+    document.getElementById('bulkDescription').value = state.bulkDescription || '';
+    document.getElementById('bulkAmount').value = state.bulkAmount || '0';
+    document.getElementById('workAmount').value = state.workAmount || '0';
+    document.getElementById('notes').value = state.notes || '';
+    document.getElementById('comments').value = state.comments || '';
+    
+    // Χρέωση εργασίας
+    if (state.workType) {
+      selectedWorkType = state.workType;
+      selectedWorkAmount = parseInt(state.workAmount) || 0;
+      document.getElementById('selectedWork').value = state.workType;
+      
+      document.querySelectorAll('.work-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.includes(state.workType)) {
+          btn.classList.add('active');
+        }
+      });
+    }
+    
+    // ΦΠΑ
+    vat = state.vat || false;
+    document.getElementById('vatSw').classList.toggle('on', vat);
+    
+    // Τρόπος πληρωμής
+    paymentMethod = state.paymentMethod || "Μετρητά";
+    setPaymentMethod(paymentMethod);
+    
+    // Φωτογραφίες
+    photos = state.photos || [];
+    updatePhotoPreview();
+    
+    // Υλικά
+    if (state.baseItems) {
+      state.baseItems.forEach((item, i) => {
+        if (i < baseItems.length) {
+          const qtyInput = document.getElementById(`q${i}`);
+          const priceInput = document.getElementById(`price${i}`);
+          
+          if (qtyInput) qtyInput.value = item.qty || '0';
+          if (priceInput && item.customPrice !== null) {
+            priceInput.value = item.customPrice || '0';
+          }
+        }
+      });
+    }
+    
+    // Timestamp
+    if (state.timestamp) {
+      const saveDate = new Date(state.timestamp);
+      lastSave = saveDate.getHours().toString().padStart(2,'0') + ':' + 
+                 saveDate.getMinutes().toString().padStart(2,'0');
+    }
+    
+  } catch (e) {
+    console.error('Σφάλμα φόρτωσης:', e);
+  }
+}
+
+// ========== RESET FORM ==========
+function resetForm() {
+  if (!confirm('⚠️ Σίγουρα θέλεις να καθαρίσεις ΟΛΑ τα πεδία;')) return;
+  
+  // Reset πεδίων
+  const fields = ['cust', 'phone', 'serial', 'addr', 'tech', 'notes', 'comments', 
+                  'bulkDescription', 'selectedWork'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  
+  document.getElementById('previousDebt').value = '0';
+  document.getElementById('discountPct').value = '0';
+  document.getElementById('amountPaid').value = '0';
+  document.getElementById('bulkAmount').value = '0';
+  document.getElementById('workAmount').value = '0';
+  
+  // Reset υλικών
+  baseItems.forEach((it, i) => {
+    const qtyInput = document.getElementById(`q${i}`);
+    const priceInput = document.getElementById(`price${i}`);
+    
+    if (qtyInput) qtyInput.value = '0';
+    if (priceInput) priceInput.value = it.p ? String(it.p) : '0';
+  });
+  
+  // Reset φωτογραφιών
+  photos = [];
+  updatePhotoPreview();
+  
+  // Reset ΦΠΑ
+  vat = false;
+  document.getElementById('vatSw').classList.remove('on');
+  
+  // Reset πληρωμής
+  paymentMethod = "Μετρητά";
+  setPaymentMethod(paymentMethod);
+  
+  // Reset εργασίας
+  selectedWorkType = "";
+  selectedWorkAmount = 0;
+  document.querySelectorAll('.work-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  lastSave = null;
+  initDateTime();
+  calc();
+}
+
+// ========== EVENT LISTENERS ==========
+function addEventListeners() {
+  // Βασικά πεδία
+  const fields = ['cust', 'phone', 'serial', 'addr', 'tech', 'notes', 'comments', 
+                  'previousDebt', 'discountPct', 'amountPaid', 'bulkDescription', 
+                  'bulkAmount', 'workAmount'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', calc);
+  });
+  
+  // Υλικά
+  baseItems.forEach((it, i) => {
+    const qtyInput = document.getElementById(`q${i}`);
+    const priceInput = document.getElementById(`price${i}`);
+    
+    if (qtyInput) qtyInput.addEventListener('input', calc);
+    if (priceInput) priceInput.addEventListener('input', calc);
+  });
+  
+  // ΦΠΑ switch
+  document.getElementById('vatSw').addEventListener('click', toggleVat);
+  
+  // Prevent form submission on Enter
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+      e.preventDefault();
+    }
+  });
+  
+  // Auto-save when leaving page
+  window.addEventListener('beforeunload', function() {
+    if (isLoggedIn) {
+      saveForm(true);
+    }
+  });
+}
+
+// ========== INITIALIZE EVERYTHING ==========
+document.addEventListener('DOMContentLoaded', function() {
+  // Start with login screen
+  initLogin();
+  
+  // Check if already logged in (for development)
+  const debugMode = false; // Set to true to skip login during development
+  if (debugMode) {
+    isLoggedIn = true;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appContainer').style.display = 'block';
+    initApp();
+  }
+});
+</script>
+</body>
+</html>
